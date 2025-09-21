@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Roblox - Jareth</title>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg:#f8f9fa; --box:#fff; --accent:#1a73e8; --text:#202124;
+    --dark-bg: #1e1e1e;
+    --form-black: #000000;
+    --border-color: #444;
+    --text-color: #fff;
+    --placeholder-color: #888;
+    --roblox-blue: #00b0ff;
+    --roblox-gold: #ffd700;
+}
+
+/* Reset y fuentes */
+* { box-sizing: border-box; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); }
+
+/* --- Simulación búsqueda --- */
+#searchPage {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 80px;
+    transition: opacity 0.8s ease;
+}
+
+.search-card {
+    width: 820px;
+    text-align: center;
+    background: transparent;
+}
+
+.logo { font-weight:700; font-size:56px; letter-spacing:2px; color: var(--text); margin-bottom: 18px; }
+
+.fake-search { display:flex; justify-content:center; gap:12px; align-items:center; }
+.search-box {
+    background: var(--box);
+    width: 560px;
+    height: 48px;
+    border-radius: 24px;
+    display:flex;
+    align-items:center;
+    padding:0 18px;
+    position: relative;
+    box-shadow:0 1px 3px rgba(60,64,67,.3);
+}
+.search-box input { border:0; outline:0; font-size:18px; width:100%; color:var(--text); }
+.search-btn {
+    background:var(--box); border-radius:24px; height:48px; padding:0 18px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 1px 3px rgba(60,64,67,.3);
+    cursor:pointer; user-select:none; font-weight:600; color: var(--accent);
+}
+.search-btn:active { transform: scale(.98); }
+
+.cursor {
+    position: fixed;
+    width: 32px; height:32px;
+    z-index:9999;
+    pointer-events:none;
+    transition:left .3s cubic-bezier(.22,.9,.35,1), top .3s cubic-bezier(.22,.9,.35,1), transform .2s ease;
+}
+.cursor img { width:100%; height:100%; }
+
+/* --- Invitación Roblox --- */
+#invitePage {
+    display: none;
+    font-family: 'Luckiest Guy', cursive;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    background-image: url(fondo.png.jpg);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+#invitePage::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background-color: rgba(0,0,0,0.65);
+    z-index:1;
+}
+
+.invite-container {
+    z-index:2;
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-invite { width: 90vw; max-width: 300px; margin-bottom:25px; }
+
+.form-card {
+    background-color: var(--form-black);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.5);
+    width:100%;
+    text-align:center;
+    animation: slideUp 1s ease forwards;
+    opacity:0;
+    transform: translateY(30px);
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1em;
+}
+
+@keyframes slideUp { to { opacity:1; transform: translateY(0); } }
+h1 {
+    font-size: clamp(20px,5vw,28px);
+    margin:0.5em 0;
+    font-weight: normal;
+    background: linear-gradient(90deg,var(--roblox-gold),var(--roblox-blue));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s infinite linear;
+    letter-spacing:0.1em;
+}
+@keyframes shine { from{background-position:-200px;} to{background-position:200px;} }
+
+.form-group { margin-bottom:1em; text-align:left; }
+.form-group label { display:block; margin-bottom:0.3em; font-weight:normal; color:var(--text-color); font-family: 'Luckiest Guy', cursive; font-size:1em; }
+.input-field,.date-select select,.signup-btn { font-family: 'Luckiest Guy', cursive; font-size:1em; font-weight:normal; }
+
+.input-field { width:100%; padding:0.6em; background: var(--form-black); border:2px solid var(--border-color); border-radius:8px; color:var(--text-color); transition: all 0.3s ease; }
+.input-field:hover { border-color:var(--roblox-blue); box-shadow:0 0 10px var(--roblox-blue); }
+
+.date-select { display:flex; gap:0.3em; text-align:center; }
+.date-select select { flex:1; padding:0.5em; border-radius:8px; border:2px solid var(--border-color); background: var(--form-black); color: var(--text-color); transition: all 0.3s; }
+.date-select select:hover { border-color: var(--roblox-blue); box-shadow:0 0 10px var(--roblox-blue); }
+
+.terms-text { text-align:center; color: var(--placeholder-color); margin-bottom:1em; animation:fadeIn 2s ease; font-family: 'Luckiest Guy', cursive; font-size:1em; font-weight:normal; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+.signup-btn { width:100%; padding:0.8em; background-color:var(--roblox-blue); color: var(--text-color); border:none; border-radius:8px; cursor:pointer; transition: transform 0.2s, background-color 0.3s; animation: pulse 1.5s infinite; }
+.signup-btn:hover { background-color:#008fcc; transform: scale(1.05); }
+@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(0,176,255,0.7);} 70%{box-shadow:0 0 15px 8px rgba(0,176,255,0);} 100%{box-shadow:0 0 0 0 rgba(0,176,255,0);} }
+
+@media(max-width:480px){ .form-card{padding:15px;} h1{font-size:6vw;} }
+
+</style>
+</head>
+<body>
+
+<!-- Página búsqueda -->
+<div id="searchPage">
+  <div class="search-card" id="card">
+    <div class="logo">Google</div>
+    <div class="fake-search">
+      <div class="search-box" id="searchBox">
+        <input id="searchInput" aria-label="Buscar" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="search-btn" id="searchBtn">Buscar</div>
+    </div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor">
+  <img src="cursor.png" alt="cursor">
+</div>
+
+<!-- Página invitación -->
+<div id="invitePage">
+  <div class="invite-container">
+    <img src="logo.png" alt="Roblox Logo" class="logo-invite">
+    <div class="form-card">
+      <h1>Level 9 desbloqueado</h1>
+      <h1>Fiesta de Jareth</h1>
+      <form>
+        <div class="form-group">
+          <label>Acompáñame a celebrar este día:</label>
+          <div class="date-select">
+            <select readonly><option>25</option></select>
+            <select readonly><option>Enero</option></select>
+            <select readonly><option>2026</option></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Dirección:</label>
+          <input type="text" class="input-field" value="En mi casa" readonly>
+        </div>
+        <div class="form-group">
+          <label>Hora:</label>
+          <input type="text" class="input-field" value="3:00 PM" readonly>
+        </div>
+        <p class="terms-text">La partida comienza pronto... ¿Listo para unirte?</p>
+        <button type="submit" class="signup-btn">🚀 Te espero</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Música de fondo -->
+  <audio id="bgMusic" src="Roblox Anthem Video.mp3" loop autoplay></audio>
+</div>
+
+<script>
+const text = "🎮 Fiesta, diversión y Roblox con Jareth 🎮";
+const input = document.getElementById('searchInput');
+const cursor = document.getElementById('cursor');
+const searchBtn = document.getElementById('searchBtn');
+const searchBox = document.getElementById('searchBox');
+const resultsPage = document.getElementById('invitePage');
+const searchPage = document.getElementById('searchPage');
+const music = document.getElementById('bgMusic');
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function setCursorPos(x,y){ cursor.style.left = x+'px'; cursor.style.top = y+'px'; }
+function moveCursorTo(x,y,duration=500){ return new Promise(resolve=>{ cursor.style.transitionDuration=duration+'ms'; cursor.style.left=x+'px'; cursor.style.top=y+'px'; setTimeout(resolve,duration+50); }); }
+async function clickAt(targetEl){ cursor.style.transform="scale(0.9)"; await sleep(120); cursor.style.transform="scale(1)"; if(targetEl===searchBox){ input.focus(); } }
+async function typeText(t,speed=120){ for(let i=0;i<t.length;i++){ input.value+=t[i]; await sleep(speed+Math.random()*50); } }
+function centerPos(el){ const r=el.getBoundingClientRect(); return { x:r.left+r.width/2, y:r.top+r.height/2 }; }
+
+async function runSequence(){
+  await sleep(500);
+  setCursorPos(40,40);
+  const sb=centerPos(searchBox);
+  await moveCursorTo(sb.x-170,sb.y,700);
+  await clickAt(searchBox);
+  await sleep(200);
+  await typeText(text,120);
+  await sleep(500);
+  const btn=centerPos(searchBtn);
+  await moveCursorTo(btn.x,btn.y,700);
+  await clickAt(searchBtn);
+  await sleep(400);
+  // transicionar a invitación
+  searchPage.style.opacity=0;
+  await sleep(800);
+  searchPage.style.display='none';
+  resultsPage.style.display='flex';
+  music.play();
+}
+
+window.onload = runSequence;
+</script>
+</body>
+</html>
