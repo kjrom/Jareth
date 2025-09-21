@@ -1,157 +1,347 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Invitación Roblox - Jareth</title>
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-<style>
-:root {
-    --bg:#f8f9fa; --box:#fff; --accent:#1a73e8; --text:#202124;
-    --dark-bg: #1e1e1e;
-    --form-black: #000000;
-    --border-color: #444;
-    --text-color: #fff;
-    --placeholder-color: #888;
-    --roblox-blue: #00b0ff;
-    --roblox-gold: #ffd700;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Roblox - Jareth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --box: #fff;
+            --accent: #1a73e8;
+            --text: #202124;
+            --dark-bg: #1e1e1e;
+            --form-black: #000000;
+            --border-color: #444;
+            --text-color: #fff;
+            --placeholder-color: #888;
+            --roblox-blue: #00b0ff;
+            --roblox-gold: #ffd700;
+        }
 
-/* Reset y fuentes */
-* { box-sizing: border-box; }
-body { margin:0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); }
+        /* Reset y fuentes */
+        * { 
+            box-sizing: border-box; 
+        }
 
-/* --- Simulación búsqueda --- */
-#searchPage {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-top: 80px;
-    transition: opacity 0.8s ease;
-}
+        body { 
+            margin: 0; 
+            font-family: Arial, Helvetica, sans-serif; 
+            background: var(--bg); 
+        }
 
-.search-card {
-    width: 820px;
-    text-align: center;
-    background: transparent;
-}
+        /* --- Simulación búsqueda --- */
+        #searchPage {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 80px;
+            transition: opacity 0.8s ease;
+        }
 
-.logo { font-weight:700; font-size:56px; letter-spacing:2px; color: var(--text); margin-bottom: 18px; }
+        .search-card {
+            width: 90%;
+            max-width: 820px;
+            text-align: center;
+            background: transparent;
+        }
 
-.fake-search { display:flex; justify-content:center; gap:12px; align-items:center; }
-.search-box {
-    background: var(--box);
-    width: 560px;
-    height: 48px;
-    border-radius: 24px;
-    display:flex;
-    align-items:center;
-    padding:0 18px;
-    position: relative;
-    box-shadow:0 1px 3px rgba(60,64,67,.3);
-}
-.search-box input { border:0; outline:0; font-size:18px; width:100%; color:var(--text); }
-.search-btn {
-    background:var(--box); border-radius:24px; height:48px; padding:0 18px;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow:0 1px 3px rgba(60,64,67,.3);
-    cursor:pointer; user-select:none; font-weight:600; color: var(--accent);
-}
-.search-btn:active { transform: scale(.98); }
+        .logo { 
+            font-weight: 700; 
+            font-size: 56px; 
+            letter-spacing: 2px; 
+            color: var(--text); 
+            margin-bottom: 18px; 
+        }
 
-.cursor {
-    position: fixed;
-    width: 32px; height:32px;
-    z-index:9999;
-    pointer-events:none;
-    transition:left .3s cubic-bezier(.22,.9,.35,1), top .3s cubic-bezier(.22,.9,.35,1), transform .2s ease;
-}
-.cursor img { width:100%; height:100%; }
+        .fake-search { 
+            display: flex; 
+            justify-content: center; 
+            gap: 12px; 
+            align-items: center; 
+        }
 
-/* --- Invitación Roblox --- */
-#invitePage {
-    display: none;
-    font-family: 'Luckiest Guy', cursive;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background-color: var(--dark-bg);
-    color: var(--text-color);
-    background-image: url(fondo.png.jpg);
-    background-size: cover;
-    background-position: center;
-    position: relative;
-}
+        .search-box {
+            background: var(--box);
+            width: 100%;
+            max-width: 560px;
+            height: 48px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(60,64,67,.3);
+        }
 
-#invitePage::before {
-    content:'';
-    position:absolute;
-    top:0; left:0; width:100%; height:100%;
-    background-color: rgba(0,0,0,0.65);
-    z-index:1;
-}
+        .search-box input {
+            border: 0;
+            outline: 0;
+            font-size: 18px;
+            width: 100%;
+            color: var(--text);
+        }
 
-.invite-container {
-    z-index:2;
-    position: relative;
-    width: 90%;
-    max-width: 400px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+        .search-btn {
+            background: var(--box);
+            border-radius: 24px;
+            height: 48px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 3px rgba(60,64,67,.3);
+            cursor: pointer;
+            user-select: none;
+            font-weight: 600;
+            color: var(--accent);
+        }
 
-.logo-invite { width: 90vw; max-width: 300px; margin-bottom:25px; }
+        .search-btn:active { 
+            transform: scale(.98); 
+        }
 
-.form-card {
-    background-color: var(--form-black);
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow:0 8px 30px rgba(0,0,0,0.5);
-    width:100%;
-    text-align:center;
-    animation: slideUp 1s ease forwards;
-    opacity:0;
-    transform: translateY(30px);
-    font-family: 'Luckiest Guy', cursive;
-    font-size: 1em;
-}
+        .cursor {
+            position: fixed;
+            width: 32px; 
+            height: 32px;
+            z-index: 9999;
+            pointer-events: none;
+            transition: left .3s cubic-bezier(.22,.9,.35,1), top .3s cubic-bezier(.22,.9,.35,1), transform .2s ease;
+        }
 
-@keyframes slideUp { to { opacity:1; transform: translateY(0); } }
-h1 {
-    font-size: clamp(20px,5vw,28px);
-    margin:0.5em 0;
-    font-weight: normal;
-    background: linear-gradient(90deg,var(--roblox-gold),var(--roblox-blue));
-    -webkit-background-clip:text;
-    -webkit-text-fill-color: transparent;
-    animation: shine 3s infinite linear;
-    letter-spacing:0.1em;
-}
-@keyframes shine { from{background-position:-200px;} to{background-position:200px;} }
+        .cursor img { 
+            width: 100%; 
+            height: 100%; 
+        }
 
-.form-group { margin-bottom:1em; text-align:left; }
-.form-group label { display:block; margin-bottom:0.3em; font-weight:normal; color:var(--text-color); font-family: 'Luckiest Guy', cursive; font-size:1em; }
-.input-field,.date-select select,.signup-btn { font-family: 'Luckiest Guy', cursive; font-size:1em; font-weight:normal; }
+        /* --- Invitación Roblox --- */
+        #invitePage {
+            display: none;
+            font-family: 'Luckiest Guy', cursive;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            background-image: url(fondo.png.jpg);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
 
-.input-field { width:100%; padding:0.6em; background: var(--form-black); border:2px solid var(--border-color); border-radius:8px; color:var(--text-color); transition: all 0.3s ease; }
-.input-field:hover { border-color:var(--roblox-blue); box-shadow:0 0 10px var(--roblox-blue); }
+        #invitePage::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.65);
+            z-index: 1;
+        }
 
-.date-select { display:flex; gap:0.3em; text-align:center; }
-.date-select select { flex:1; padding:0.5em; border-radius:8px; border:2px solid var(--border-color); background: var(--form-black); color: var(--text-color); transition: all 0.3s; }
-.date-select select:hover { border-color: var(--roblox-blue); box-shadow:0 0 10px var(--roblox-blue); }
+        .invite-container {
+            z-index: 2;
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-.terms-text { text-align:center; color: var(--placeholder-color); margin-bottom:1em; animation:fadeIn 2s ease; font-family: 'Luckiest Guy', cursive; font-size:1em; font-weight:normal; }
-@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+        .logo-invite { 
+            width: 90vw; 
+            max-width: 300px; 
+            margin-bottom: 25px; 
+        }
 
-.signup-btn { width:100%; padding:0.8em; background-color:var(--roblox-blue); color: var(--text-color); border:none; border-radius:8px; cursor:pointer; transition: transform 0.2s, background-color 0.3s; animation: pulse 1.5s infinite; }
-.signup-btn:hover { background-color:#008fcc; transform: scale(1.05); }
-@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(0,176,255,0.7);} 70%{box-shadow:0 0 15px 8px rgba(0,176,255,0);} 100%{box-shadow:0 0 0 0 rgba(0,176,255,0);} }
+        .form-card {
+            background-color: var(--form-black);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            width: 100%;
+            text-align: center;
+            animation: slideUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 1em;
+        }
 
-@media(max-width:480px){ .form-card{padding:15px;} h1{font-size:6vw;} }
+        @keyframes slideUp { 
+            to { opacity: 1; transform: translateY(0); } 
+        }
 
-</style>
+        h1 {
+            font-size: clamp(20px, 5vw, 28px);
+            margin: 0.5em 0;
+            font-weight: normal;
+            background: linear-gradient(90deg, var(--roblox-gold), var(--roblox-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s infinite linear;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes shine { 
+            from { background-position: -200px; } 
+            to { background-position: 200px; } 
+        }
+
+        .form-group { 
+            margin-bottom: 1em; 
+            text-align: left; 
+        }
+
+        .form-group label { 
+            display: block; 
+            margin-bottom: 0.3em; 
+            font-weight: normal; 
+            color: var(--text-color); 
+            font-family: 'Luckiest Guy', cursive; 
+            font-size: 1em; 
+        }
+
+        .input-field, .date-select select, .signup-btn { 
+            font-family: 'Luckiest Guy', cursive; 
+            font-size: 1em; 
+            font-weight: normal; 
+        }
+
+        .input-field { 
+            width: 100%; 
+            padding: 0.6em; 
+            background: var(--form-black); 
+            border: 2px solid var(--border-color); 
+            border-radius: 8px; 
+            color: var(--text-color); 
+            transition: all 0.3s ease; 
+        }
+
+        .input-field:hover { 
+            border-color: var(--roblox-blue); 
+            box-shadow: 0 0 10px var(--roblox-blue); 
+        }
+
+        .date-select { 
+            display: flex; 
+            gap: 0.3em; 
+            text-align: center; 
+        }
+
+        .date-select select { 
+            flex: 1; 
+            padding: 0.5em; 
+            border-radius: 8px; 
+            border: 2px solid var(--border-color); 
+            background: var(--form-black); 
+            color: var(--text-color); 
+            transition: all 0.3s; 
+        }
+
+        .date-select select:hover { 
+            border-color: var(--roblox-blue); 
+            box-shadow: 0 0 10px var(--roblox-blue); 
+        }
+
+        .terms-text { 
+            text-align: center; 
+            color: var(--placeholder-color); 
+            margin-bottom: 1em; 
+            animation: fadeIn 2s ease; 
+            font-family: 'Luckiest Guy', cursive; 
+            font-size: 1em; 
+            font-weight: normal; 
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; } 
+            to { opacity: 1; } 
+        }
+
+        .signup-btn { 
+            width: 100%; 
+            padding: 0.8em; 
+            background-color: var(--roblox-blue); 
+            color: var(--text-color); 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: transform 0.2s, background-color 0.3s; 
+            animation: pulse 1.5s infinite; 
+        }
+
+        .signup-btn:hover { 
+            background-color: #008fcc; 
+            transform: scale(1.05); 
+        }
+
+        @keyframes pulse {  
+            0% { 
+                box-shadow: 0 0 0 0 rgba(0,176,255,0.7); 
+            }
+            70% { 
+                box-shadow: 0 0 15px 8px rgba(0,176,255,0); 
+            }
+            100% { 
+                box-shadow: 0 0 0 0 rgba(0,176,255,0); 
+            }
+        }
+
+        /* --- Media Queries para Responsividad --- */
+        @media(max-width: 768px) {
+            .form-card { 
+                padding: 15px; 
+            }
+
+            .logo-invite {
+                max-width: 250px;
+                margin-bottom: 20px;
+            }
+
+            .search-card {
+                width: 100%;
+                padding: 0 20px;
+            }
+
+            .search-box {
+                max-width: 480px;
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 5vw;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .form-card { 
+                padding: 10px; 
+            }
+
+            .logo-invite {
+                width: 80vw;
+                margin-bottom: 15px;
+            }
+
+            .search-box {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .signup-btn {
+                font-size: 0.9em;
+                padding: 0.6em;
+            }
+
+            h1 {
+                font-size: 6vw;
+            }
+        }
+
+    </style>
 </head>
 <body>
 
