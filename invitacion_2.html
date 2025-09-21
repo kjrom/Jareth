@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación Roblox - Jareth</title>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+:root {
+    --dark-bg: #1e1e1e;
+    --form-black: #000000;
+    --border-color: #444;
+    --text-color: #fff;
+    --placeholder-color: #888;
+    --roblox-blue: #00b0ff;
+    --roblox-gold: #ffd700;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Luckiest Guy', cursive;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url(fondo.png.jpg); 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+.container {
+    z-index: 2;
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 90vw;
+    max-width: 300px;
+    min-width: 80px;
+    margin-bottom: 25px;
+    z-index: 3;
+}
+
+.form-card {
+    background-color: var(--form-black);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    text-align: center;
+    animation: slideUp 1s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+    font-family: 'Luckiest Guy', cursive; /* Fuente unificada */
+    font-size: 1em; /* Tamaño uniforme */
+}
+
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(20px, 5vw, 28px);
+    margin: 0.5em 0;
+    font-weight: normal;
+    background: linear-gradient(90deg, var(--roblox-gold), var(--roblox-blue));
+    background-clip: text; /* Standard property */
+    -webkit-background-clip: text; /* Vendor prefix for Safari/Chrome */
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s infinite linear;
+    letter-spacing: 0.1em;
+}
+
+@keyframes shine {
+    from { background-position: -200px; }
+    to { background-position: 200px; }
+}
+
+.form-group {
+    margin-bottom: 1em;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.3em;
+    font-weight: normal;
+    color: var(--text-color);
+    font-family: 'Luckiest Guy', cursive; /* misma fuente */
+    font-size: 1em; /* mismo tamaño */
+}
+
+.input-field,
+.date-select select,
+.signup-btn {
+    font-family: 'Luckiest Guy', cursive; /* misma fuente */
+    font-size: 1em; /* mismo tamaño */
+    font-weight: normal;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.6em;
+    background-color: var(--form-black);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+.input-field:hover {
+    border-color: var(--roblox-blue);
+    box-shadow: 0 0 10px var(--roblox-blue);
+}
+
+.date-select {
+    display: flex;
+    gap: 0.3em;
+    text-align: center;
+}
+
+.date-select select {
+    flex: 1;
+    padding: 0.5em;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    background: var(--form-black);
+    color: var(--text-color);
+    transition: all 0.3s;
+}
+
+.date-select select:hover {
+    border-color: var(--roblox-blue);
+    box-shadow: 0 0 10px var(--roblox-blue);
+}
+
+.terms-text {
+    text-align: center;
+    color: var(--placeholder-color);
+    margin-bottom: 1em;
+    animation: fadeIn 2s ease;
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1em; /* mismo tamaño */
+    font-weight: normal;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.signup-btn {
+    width: 100%;
+    padding: 0.8em;
+    background-color: var(--roblox-blue);
+    color: var(--text-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    animation: pulse 1.5s infinite;
+}
+
+.signup-btn:hover {
+    background-color: #008fcc;
+    transform: scale(1.05);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,176,255,0.7); }
+    70% { box-shadow: 0 0 15px 8px rgba(0,176,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,176,255,0); }
+}
+
+/* Media Queries */
+@media (max-width: 480px) {
+    .form-card { padding: 15px; }
+    h1 { font-size: 6vw; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <img src="logo.png" alt="Roblox Logo" class="logo">
+    <div class="form-card">
+        <h1>Level 9 desbloqueado</h1>
+        <h1>Fiesta de Jareth</h1>
+        <form>
+            <div class="form-group">
+                <label>Acompáñame a celebrar este día:</label>
+                <div class="date-select">
+                    <select readonly><option>25</option></select>
+                    <select readonly><option>Enero</option></select>
+                    <select readonly><option>2026</option></select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Dirección:</label>
+                <input type="text" class="input-field" value="En mi casa" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Hora:</label>
+                <input type="text" class="input-field" value="3:00 PM" readonly>
+            </div>
+
+            <p class="terms-text">La partida comienza pronto... ¿Listo para unirte?</p>
+
+            <button type="submit" class="signup-btn">🚀 Te espero</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
